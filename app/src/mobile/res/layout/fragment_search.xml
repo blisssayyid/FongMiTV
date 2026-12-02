@@ -26,7 +26,7 @@
             android:singleLine="true"
             android:textAppearance="@style/ToolbarTextAppearance"
             android:textColor="@color/white"
-            android:textColorHint="@color/white"
+            android:textColorHint="@color/cf_text_secondary"
             android:textCursorDrawable="@drawable/shape_cursor" />
 
     </com.google.android.material.appbar.MaterialToolbar>
@@ -51,7 +51,7 @@
                 android:layout_marginBottom="16dp"
                 android:text="@string/search_record"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recordRecycler"
@@ -77,7 +77,7 @@
                 android:layout_marginBottom="16dp"
                 android:text="@string/search_hot"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/wordRecycler"

@@ -6,7 +6,7 @@
         android:bottomLeftRadius="12dp"
         android:bottomRightRadius="12dp" />
 
-    <solid android:color="@color/black_20" />
+    <solid android:color="@color/transparent" />
 
     <padding
         android:bottom="6dp"
