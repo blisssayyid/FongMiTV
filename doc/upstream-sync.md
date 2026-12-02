@@ -2,7 +2,16 @@
 
 这份 fork 的价值在于"上游继续修 bug、加站点，我继续改 UI"。UI 改造会持续几个月，所以**同步难度必须在第一天就被设计进去**，而不是等冲突爆炸了再补救。
 
-同步只用一种方式：**GitHub 网页把镜像分支快进，本地手动合并进 `custom`**。不依赖脚本，也不在网页上做合并。
+同步只用一种方式：**GitHub 网页把镜像分支快进，本地手动合并进 `custom`**。不依赖脚本，也不在网页上做合并。日常在 Android Studio 里点，冲突也在它的编辑器里解决；命令行的写法作为备选留在下面。
+
+## 一次同步长什么样
+
+1. **网页**：在自己 fork 的 `fongmi` 分支点 **Sync fork → Update branch**。隔一两周点一次，别攒到几个月。
+2. **Android Studio**：Fetch（`Ctrl+T`），把远端最新位置拿到本地。
+3. **Android Studio**：切到 `custom`，Git 日志里右键 **`origin/fongmi`** → Merge into current。
+4. **收尾**：解决冲突（如有）→ 恢复本地 `README.md` → push → 跑一遍验收清单。
+
+下面按这四步展开。
 
 ## 分支与远端
 
@@ -39,6 +48,33 @@ git remote add upstream https://github.com/FongMi/TV.git
 
 ## 第二步：本地合并进 `custom`
 
+日常操作用 Android Studio 就够，冲突也直接在它的冲突编辑器里点。只有两件事必须记牢：**先 fetch**，**合完把 README 改回来**。
+
+### 方式 A：Android Studio（日常走这条）
+
+1. **先 fetch。** 用左侧 Git 面板工具栏的 Fetch，或菜单 `Git → Fetch`。**不要用 `Ctrl+T`（Update Project）**——它按设置可能直接 pull / merge，正好绕过了你要看的中间状态。网页同步只改远端仓库，不 fetch 的话，你右键的那条 `origin/fongmi` 还是本地缓存的旧位置，合并等于没做。
+2. **切到 `custom`**，工作区保持干净（有未提交改动先 stash 或提交）。
+3. Git 日志里找到 **Remote → origin → fongmi**，右键 → **Merge 'origin/fongmi' into 'custom'**（有些版本显示为 Merge into Current）。
+4. 有冲突时 AS 会弹窗列出文件，双击进三方对比，逐个选择接受哪边，全部处理完点 **Merge**。
+5. 合并完成后补两条命令，把 README 抢回来（Terminal 面板）：
+
+```powershell
+git checkout HEAD^ -- README.md   # HEAD^ = 合并前的 custom
+git commit --amend --no-edit
+```
+
+6. Push。
+
+这一步的坑在于：AS 的合并在**没有冲突时会直接生成合并提交，不会停下来问你**，上游 README 就这么被带进来了。所以第 5 步不是可选项。`HEAD^` 一定是合并前的 `custom`，因为这时候 HEAD 已经指向合并提交。
+
+**别右键错分支。** 日志里有两个 `fongmi`：Remote 下的 `origin/fongmi`（要合的这个）和本地分支 `fongmi`（网页同步永远不更新它）。嫌容易点错，直接删本地分支：
+
+```powershell
+git branch -D fongmi
+```
+
+### 方式 B：命令行（想先停住、或冲突多时）
+
 ```powershell
 git switch custom
 git status                                  # 必须干净
@@ -49,12 +85,12 @@ git log --oneline origin/fongmi..HEAD       # 我改了什么（同步负债）
 git merge --no-commit --no-ff origin/fongmi
 git status                                  # 检查有没有 README.md
 git checkout HEAD -- README.md              # 有就恢复成本地版本
-# 有冲突：逐个解决 → git add → 继续
+# 有冲突：在 AS 里解决 → git add → 继续
 git commit
 git push origin custom
 ```
 
-`--no-commit` 是关键：它让 `HEAD` 停在合并前的 `custom`，所以 `git checkout HEAD -- README.md` 拿到的就是你的索引。如果让 git 直接生成合并提交，上游 README 已经写进那个提交，再恢复就得改合并提交了。
+`--no-commit` 让合并停在"已暂存未提交"，此时 AS 会把这批冲突文件列出来让你点，README 也还没进提交，所以 `git checkout HEAD -- README.md` 直接生效，不用 `--amend`。冲突多、或者想先看一遍上游到底改了什么再决定，用这条更稳。
 
 冲突时的判定顺序：
 
@@ -98,7 +134,7 @@ git reset --hard ORIG_HEAD  # 已提交、未推送
 
 | 文件 / 目录 | 为什么会冲突 | 同步策略 |
 |---|---|---|
-| `README.md` | 本仓库整篇重写为索引 | **本地主导**：合并时加 `--no-commit`，然后 `git checkout HEAD -- README.md`；出现冲突时用 `git checkout --ours README.md` |
+| `README.md` | 本仓库整篇重写为索引 | **本地主导**：合并后必须恢复本地版本——AS 路径用 `git checkout HEAD^ -- README.md` 再 `commit --amend`，命令行路径用 `git checkout HEAD -- README.md`；冲突时用 `git checkout --ours README.md` |
 | `app/build.gradle` | 版本号、依赖、flavor、签名 | 版本号跟上游；定制依赖单独加行；改动登记 |
 | `settings.gradle` | 新增模块 | 只在上游也加模块时冲突，按上游结构合并 |
 | `app/src/main/AndroidManifest.xml` | 新增 Activity / 权限 / queries | 新组件尽量放 flavor manifest；主 manifest 改动保持小块 |
@@ -133,7 +169,7 @@ git reset --hard ORIG_HEAD  # 已提交、未推送
 同步不是"merge 成功"就结束。每次合并后至少跑一遍：
 
 - [ ] `git status` 干净；`git log --oneline -5` 里能看到合并提交与上游 commit
-- [ ] `README.md` 仍是本地版本（`git diff origin/fongmi -- README.md` 只反映你的重写）
+- [ ] **`README.md` 仍是本地版本**（`git diff origin/fongmi -- README.md` 只反映你的重写）；AS 里合并的，确认那条 `--amend` 已执行，合并提交里没有被带进上游 README
 - [ ] `.\gradlew assembleLeanbackDebug` 通过（改了 manifest / gradle 时再跑 `assembleMobileDebug`）
 - [ ] 装到 TV：能进首页、能切分类、能搜索
 - [ ] 点播：选一部剧 → 选集 → 起播 → 暂停 / 拖动 / 切集 / 退出重进能续播
@@ -146,6 +182,7 @@ git reset --hard ORIG_HEAD  # 已提交、未推送
 ## 禁止事项
 
 - 在 `fongmi` 分支上提交、amend 或 rebase（无论本地还是远端）。
+- 把本地 `fongmi` 当合并源——它不随网页同步更新，合它等于合一份过期的上游。
 - 在网页上点「Discard commits」同步任何分支。
 - 对 `custom` 做 `push --force`（除非确认远端只有自己，且已备份）。
 - 同步时"顺手"格式化整个文件——这会把上游的每一行都变成冲突。
