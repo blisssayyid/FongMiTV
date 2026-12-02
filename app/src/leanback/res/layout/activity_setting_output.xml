@@ -11,7 +11,7 @@
         android:layout_height="match_parent"
         android:animateLayoutChanges="true"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="32dp">
 
         <com.google.android.material.textview.MaterialTextView
             android:layout_width="match_parent"
@@ -37,7 +37,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_render"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/renderText"
@@ -45,7 +45,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Surface" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -66,7 +66,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_dolby_vision_output"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/dolbyVisionOutputText"
@@ -74,7 +74,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Auto" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -95,7 +95,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_audio_pass_through"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/audioPassThroughText"
@@ -103,7 +103,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Off" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -124,7 +124,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_tunnel"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/tunnelText"
@@ -132,7 +132,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Off" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -153,7 +153,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_motion"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/motionText"
@@ -161,7 +161,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Off" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -182,7 +182,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_mpv_gpu_next"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/mpvGpuNextText"
@@ -190,7 +190,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Off" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -211,7 +211,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_mpv_vulkan"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/mpvVulkanText"
@@ -219,7 +219,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Off" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -240,7 +240,7 @@
                 android:layout_marginEnd="16dp"
                 android:text="@string/player_aac_track"
                 android:textColor="@color/white"
-                android:textSize="18sp" />
+                android:textSize="17sp" />
 
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/aacText"
@@ -248,7 +248,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:textColor="@color/white"
-                android:textSize="18sp"
+                android:textSize="17sp"
                 tools:text="Off" />
 
         </androidx.appcompat.widget.LinearLayoutCompat>
