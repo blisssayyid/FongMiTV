@@ -161,6 +161,11 @@ git reset --hard ORIG_HEAD  # 已提交、未推送
 |---|---|---|---|---|
 | 2026-12-02 | `README.md` | 整篇重写为项目索引 | 原 README 只有三行简介，无法承载长期维护信息 | 不可让（本地主导） |
 | 2026-12-02 | `doc/`（新增） | 全量源码文档与同步原则 | 长期维护与 UI 改造需要 | 无冲突 |
+| 2026-12-02 | `app/src/main/AndroidManifest.xml` | application 主题改为 `Theme.Cf` | 全 App 深色化 | 不可让（1 行） |
+| 2026-12-02 | `app/src/{leanback,mobile}/res/values/styles.xml` | `postSplashScreenTheme` 指向 `Theme.Cf`；`Vod.Grid/Large/List` 圆角 12dp | 启动后不闪回浅色、卡片圆角统一 | 可让（上游若重做主题则跟随） |
+| 2026-12-02 | `app/src/leanback/res/layout/*`（卡片、首页、详情、控制条、设置） | 间距 / 字号 / 圆角微调 | 深色影院风 | 大部分可让，冲突时保留上游结构、重贴数值 |
+| 2026-12-02 | `app/src/leanback/res/drawable/*` + `color/text.xml` | 焦点态与圆角统一、选中色改强调蓝 | 视觉一致 | 可让 |
+| 2026-12-02 | `app/src/mobile/res/drawable/*`、`fragment_type.xml`、`adapter_vod_rect.xml` | 圆角与字号跟随 TV | 两端一致 | 可让 |
 
 > 之后每批 UI 改动结束，补一行。日期用提交日期，文件写相对路径，原因一句话。
 
