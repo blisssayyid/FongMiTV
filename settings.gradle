@@ -1,5 +1,7 @@
 pluginManagement {
     repositories {
+        // 国内镜像优先：同时代理 Maven Central 与 Google，规避 dl.google.com 握手中断
+        maven { url = "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/" }
         gradlePluginPortal()
         mavenCentral()
         google()
@@ -13,6 +15,8 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // 国内镜像优先，官方源保留为兜底
+        maven { url = "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/" }
         mavenCentral()
         google()
         flatDir { dirs "$rootDir/app/libs" }
