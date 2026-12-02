@@ -8,7 +8,7 @@
 
 - 功能零回退：能浏览、能搜、能播、能换源、能直播、能进设置；
 - 焦点零丢失：遥控器从上到下、从左到右走一遍，不出现"卡住 / 跳走 / 回不来"；
-- 同步可合并：`git merge upstream/fongmi` 不产生业务代码冲突（README 除外）；
+- 同步可合并：`git merge origin/fongmi` 不产生业务代码冲突（README 除外）；
 - 性能可接受：首页冷启动 < 2s，列表滚动无明显掉帧（低端盒子）；
 - 视觉一致：颜色、圆角、间距、字号来自同一套 token，不出现"这个页面 8dp、那个 12dp"。
 
@@ -92,7 +92,7 @@ TV 首页的结构是 `toolbar（logo/title/clock）+ TypeFragment`。可选做�
 
 ## 与上游同步的节奏
 
-- 每批 UI 改动完成后跑一次 `.\scripts\sync-upstream.ps1 -Check`，看上游是否有改动；
+- 每批 UI 改动完成后去 fork 的 `fongmi` 页面看一眼是否落后，或本地 `git fetch origin` 后看 `git log --oneline HEAD..origin/fongmi`；
 - 上游有更新就立刻合并，不要攒到"UI 做完再说"——攒三个月的冲突无法人工解决；
 - 合并后按 [upstream-sync.md](upstream-sync.md) 的验收清单跑一遍。
 

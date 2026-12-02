@@ -61,7 +61,7 @@
 - `type`：`feat` `fix` `refactor` `style` `docs` `chore` `build` `sync`
 - `scope`：`ui-leanback` `ui-mobile` `player` `config` `doc` `sync` 等
 - 一次提交只做一件事；UI 改造按批次提交，便于单独回滚
-- 同步上游用 `sync: merge upstream/fongmi @<sha>`，body 列出冲突文件与处理方式
+- 同步上游用 `sync: merge origin/fongmi @<sha>`，body 列出冲突文件与处理方式
 - 不提交 `local.properties`、`Release/`、`build/`、`*.jks`
 
 ## 文档约定

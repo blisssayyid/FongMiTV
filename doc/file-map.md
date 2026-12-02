@@ -11,7 +11,7 @@
 | `chaquo/` `nodejs/` `quickjs/` `thunder/` | 引擎桥接库 | [module-native.md](module-native.md) |
 | `runtime/` | 运行时模块 APK 打包工程 | [tooling.md](tooling.md) |
 | `buildSrc/` | 主工程 Gradle 逻辑 | [build.md](build.md) |
-| `scripts/` | catalog 生成、Python 运行时同步、上游同步 | [tooling.md](tooling.md) |
+| `scripts/` | catalog 生成、Python 运行时同步 | [tooling.md](tooling.md) |
 | `website/` | Next.js 文档站 | [module-website.md](module-website.md) |
 | `hook/` `tvbus/` | 预编译 AAR 的源码（不参与主构建） | [module-native.md](module-native.md) |
 | `doc/` | 本目录 | — |
@@ -77,4 +77,4 @@
 | 加设置项 | 对应 `XxxSetting` + `res/values/arrays.xml` + 设置页 |
 | 加解析规则 | `VodConfig` 的 `parses` + `ParseJob` |
 | 改本地 API | `server/process/*` + `Nano` 注册 |
-| 改同步策略 | `doc/upstream-sync.md` + `scripts/sync-upstream.ps1` |
+| 改同步策略 | `doc/upstream-sync.md` |

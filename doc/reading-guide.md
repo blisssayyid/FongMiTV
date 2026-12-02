@@ -46,7 +46,7 @@
 - 能指出：首页海报的圆角、字号、颜色分别定义在哪个文件；
 - 能解释：为什么 MPV 装了却仍走 Exo（`PlayerEngineFactory.resolve` 的四个条件）；
 - 能说出：改 `app/build.gradle` 的版本号，同步时会不会冲突、为什么；
-- 能画出：`custom` 与 `upstream/fongmi` 的分叉关系，以及一次同步的 5 个步骤。
+- 能画出：`custom` 与 `origin/fongmi` 的分叉关系，以及一次同步的 4 个步骤（网页快进镜像、fetch、merge、验收）。
 
 答不上来的那一条，就是下一篇要读的文档。
 

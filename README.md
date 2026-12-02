@@ -26,7 +26,7 @@
 | [doc/architecture.md](doc/architecture.md) | 三层架构（app → catvod → 运行时 APK）、启动链路、进程模型、点播 / 直播 / 配置三条数据流 |
 | [doc/build.md](doc/build.md) | 工具链、flavor 与 ABI 分包、签名、`buildSrc` 任务、构建与安装的常见故障 |
 | [doc/runtime-modules.md](doc/runtime-modules.md) | 七个运行时模块（Python / Node / QuickJS / Thunder / MPV / BD-J / OCR）的安装、校验与加载 |
-| [doc/upstream-sync.md](doc/upstream-sync.md) | 分支模型、`upstream` 配置、同步脚本、冲突高发区、定制登记表、合并后验收清单 |
+| [doc/upstream-sync.md](doc/upstream-sync.md) | 分支模型、网页同步 + 本地合并流程、冲突高发区、定制登记表、合并后验收清单 |
 | [doc/conventions.md](doc/conventions.md) | 代码风格现状、命名与日志、事件总线、文档约定、提交规范、改上游文件的纪律 |
 | [doc/reading-guide.md](doc/reading-guide.md) | 阅读顺序、每个包的读法、判断"能不能改"的四问、如何验证读懂了 |
 | [doc/app-shell.md](doc/app-shell.md) | `App` / `Startup` / `Updater`、Activity 生命周期回调、权限、外部 Intent 入口 |
@@ -60,7 +60,7 @@
 
 1. **文档放 `doc/`，不放 `docs/`。** 上游 `.gitignore` 忽略了 `/docs/`，用 `docs/` 要么被忽略、要么得改上游文件。
 2. **新增优先、改上游次之。** 定制逻辑尽量落在新文件 / 新包里；必须改上游文件时，改动集中、加 `// custom:` 标记，并登记到 [doc/upstream-sync.md](doc/upstream-sync.md) 的定制登记表。
-3. **`README.md` 是唯一「本地主导」的上游文件。** 合并时保留本地版本（同步脚本会自动恢复），再人工读一遍上游 diff，值得吸收的介绍补进来。
+3. **`README.md` 是唯一「本地主导」的上游文件。** 合并时用 `--no-commit` 保留本地版本（流程见 [doc/upstream-sync.md](doc/upstream-sync.md)），再人工读一遍上游 diff，值得吸收的介绍补进来。
 
 ## 上游与反馈
 
