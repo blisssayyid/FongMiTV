@@ -64,3 +64,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# 本地签名材料（与 lightreader 同款做法：整目录不入库）
+/keystore/
