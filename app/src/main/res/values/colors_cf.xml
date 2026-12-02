@@ -1,0 +1,16 @@
+<resources>
+
+    <!-- 定制配色：统一 cf_ 前缀，避免与上游后续新增的资源重名 -->
+    <color name="cf_bg">#0B0C0F</color>
+    <color name="cf_surface">#14161A</color>
+    <color name="cf_surface_variant">#1B1E24</color>
+    <color name="cf_surface_high">#23262E</color>
+    <color name="cf_outline">#2C3038</color>
+    <color name="cf_text_primary">#F3F4F6</color>
+    <color name="cf_text_secondary">#9CA3AF</color>
+    <color name="cf_accent">#3A7BFD</color>
+    <color name="cf_accent_pressed">#2F63CC</color>
+    <color name="cf_focus_stroke">#FFFFFF</color>
+    <color name="cf_scrim">#B3000000</color>
+
+</resources>

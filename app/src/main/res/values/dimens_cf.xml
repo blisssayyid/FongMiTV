@@ -1,0 +1,27 @@
+<resources>
+
+    <!-- 定制尺寸：4 的倍数，全站只引用这里，布局里不再写裸数值 -->
+    <dimen name="cf_space_4">4dp</dimen>
+    <dimen name="cf_space_8">8dp</dimen>
+    <dimen name="cf_space_12">12dp</dimen>
+    <dimen name="cf_space_16">16dp</dimen>
+    <dimen name="cf_space_24">24dp</dimen>
+    <dimen name="cf_space_32">32dp</dimen>
+    <dimen name="cf_space_48">48dp</dimen>
+
+    <!-- 圆角 -->
+    <dimen name="cf_radius_card">12dp</dimen>
+    <dimen name="cf_radius_chip">18dp</dimen>
+    <dimen name="cf_radius_panel">16dp</dimen>
+
+    <!-- 卡片与行 -->
+    <dimen name="cf_card_gap">12dp</dimen>
+    <dimen name="cf_row_gap">28dp</dimen>
+    <dimen name="cf_screen_padding">32dp</dimen>
+
+    <!-- 字号 -->
+    <dimen name="cf_text_title">22sp</dimen>
+    <dimen name="cf_text_body">15sp</dimen>
+    <dimen name="cf_text_caption">13sp</dimen>
+
+</resources>

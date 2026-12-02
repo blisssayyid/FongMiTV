@@ -1,0 +1,18 @@
+<resources>
+
+    <!-- TV 端：继承上游 Theme.App（Theme.Base 已是 Material3 Dark），只覆盖颜色角色 -->
+    <style name="Theme.Cf" parent="Theme.App">
+        <item name="android:windowBackground">@color/cf_bg</item>
+        <item name="android:colorBackground">@color/cf_bg</item>
+        <item name="colorSurface">@color/cf_surface</item>
+        <item name="colorSurfaceVariant">@color/cf_surface_variant</item>
+        <item name="colorOnSurface">@color/cf_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/cf_text_secondary</item>
+        <item name="colorOutline">@color/cf_outline</item>
+        <item name="colorPrimary">@color/cf_accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/cf_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+    </style>
+
+</resources>
